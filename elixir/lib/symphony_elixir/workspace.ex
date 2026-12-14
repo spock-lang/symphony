@@ -265,6 +265,12 @@ defmodule SymphonyElixir.Workspace do
   @spec workspace_key(map() | String.t() | nil) :: String.t()
   def workspace_key(%{identifier: identifier}), do: workspace_key(identifier)
 
+  def workspace_key(""), do: "issue"
+
+  def workspace_key(identifier) when identifier in [".", ".."] do
+    "issue--#{short_identifier_hash(identifier)}"
+  end
+
   def workspace_key(identifier) when is_binary(identifier) do
     safe_identifier = safe_identifier(identifier)
 
